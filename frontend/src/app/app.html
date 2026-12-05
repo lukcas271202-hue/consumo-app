@@ -1,0 +1,48 @@
+<main>
+  <h1>Consumo de energía y agua</h1>
+
+  <form (ngSubmit)="calcular()">
+    <label>Servicio
+      <select name="servicio" [(ngModel)]="lectura.servicio">
+        <option value="energia">Energía (kWh)</option>
+        <option value="agua">Agua (m³)</option>
+      </select>
+    </label>
+    <label>Periodo
+      <input type="month" name="periodo" [(ngModel)]="lectura.periodo" required />
+    </label>
+    <label>Lectura anterior
+      <input type="number" name="anterior" [(ngModel)]="lectura.lectura_anterior" min="0" />
+    </label>
+    <label>Lectura actual
+      <input type="number" name="actual" [(ngModel)]="lectura.lectura_actual" min="0" />
+    </label>
+    <button type="submit">Calcular y guardar</button>
+  </form>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (resultado(); as r) {
+    <p class="resultado">
+      Consumo: <b>{{ r.consumo }} {{ r.unidad }}</b> ·
+      Total: <b>{{ r.total | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</b>
+    </p>
+  }
+
+  <h2>Historial</h2>
+  <table>
+    <tr><th>Periodo</th><th>Servicio</th><th>Consumo</th><th>Total</th></tr>
+    @for (h of historial(); track h.id) {
+      <tr>
+        <td>{{ h.periodo }}</td>
+        <td>{{ h.servicio }}</td>
+        <td>{{ h.consumo }} {{ h.unidad }}</td>
+        <td>{{ h.total | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="4">Sin registros</td></tr>
+    }
+  </table>
+</main>

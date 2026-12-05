@@ -1,0 +1,9 @@
+main { max-width: 720px; margin: 2rem auto; font-family: system-ui, sans-serif; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+label { display: flex; flex-direction: column; font-weight: 600; gap: .3rem; }
+input, select, button { padding: .5rem; font-size: 1rem; }
+button { grid-column: span 2; background: #1565c0; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+.resultado { background: #e8f5e9; padding: .8rem; border-radius: 6px; }
+.error { background: #fdecea; color: #b71c1c; padding: .8rem; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #ddd; padding: .4rem; text-align: left; }
